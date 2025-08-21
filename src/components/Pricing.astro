@@ -1,0 +1,105 @@
+---
+const plans = [
+  {
+    name: 'Starter',
+    price: '$29',
+    period: '/month',
+    features: [
+      'Up to 10 users',
+      '10GB storage',
+      'Basic analytics',
+      'Email support',
+      'API access'
+    ],
+    highlighted: false
+  },
+  {
+    name: 'Professional',
+    price: '$99',
+    period: '/month',
+    features: [
+      'Up to 50 users',
+      '100GB storage',
+      'Advanced analytics',
+      'Priority support',
+      'API access',
+      'Custom integrations',
+      'Team collaboration'
+    ],
+    highlighted: true
+  },
+  {
+    name: 'Enterprise',
+    price: 'Custom',
+    period: '',
+    features: [
+      'Unlimited users',
+      'Unlimited storage',
+      'Custom analytics',
+      'Dedicated support',
+      'API access',
+      'Custom integrations',
+      'Advanced security',
+      'SLA guarantee'
+    ],
+    highlighted: false
+  }
+];
+---
+
+<section id="pricing" style="background: var(--bg-light);">
+  <div class="container">
+    <h2 class="animate-on-scroll">Simple, Transparent Pricing</h2>
+    <p style="text-align: center; color: var(--text-light); margin-bottom: 50px;" class="animate-on-scroll">
+      Choose the perfect plan for your team. No hidden fees.
+    </p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; align-items: center;">
+      {plans.map((plan, index) => (
+        <div 
+          class="animate-on-scroll pricing-card" 
+          style={`
+            background: ${plan.highlighted ? 'linear-gradient(135deg, #667eea, #764ba2)' : 'white'};
+            color: ${plan.highlighted ? 'white' : 'var(--text-dark)'};
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: ${plan.highlighted ? '0 10px 40px rgba(102, 126, 234, 0.4)' : '0 5px 20px rgba(0,0,0,0.1)'};
+            transform: ${plan.highlighted ? 'scale(1.05)' : 'scale(1)'};
+            position: relative;
+            animation-delay: ${index * 0.15}s;
+          `}
+        >
+          {plan.highlighted && (
+            <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; padding: 5px 20px; border-radius: 20px; font-size: 0.875rem; font-weight: 600;">
+              MOST POPULAR
+            </div>
+          )}
+          
+          <h3 style={`color: ${plan.highlighted ? 'white' : 'var(--text-dark)'}; margin-bottom: 20px;`}>
+            {plan.name}
+          </h3>
+          <div style="margin-bottom: 30px;">
+            <span style="font-size: 2.5rem; font-weight: bold;">{plan.price}</span>
+            <span style={`color: ${plan.highlighted ? 'rgba(255,255,255,0.8)' : 'var(--text-light)'};`}>
+              {plan.period}
+            </span>
+          </div>
+          
+          <ul style="list-style: none; margin-bottom: 30px;">
+            {plan.features.map(feature => (
+              <li style="padding: 8px 0; display: flex; align-items: center;">
+                <span style={`color: ${plan.highlighted ? 'white' : 'var(--secondary)'}; margin-right: 10px;`}>✓</span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          
+          <button class={`btn ${plan.highlighted ? 'btn-primary' : 'btn-secondary'}`} 
+                  style={`width: 100%; ${plan.highlighted ? 'background: white; color: #667eea;' : ''}`}>
+            Get Started
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

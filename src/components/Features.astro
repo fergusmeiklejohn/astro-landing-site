@@ -1,0 +1,66 @@
+---
+const features = [
+  {
+    icon: '⚡',
+    title: 'Lightning Fast',
+    description: 'Built for speed with optimized performance that scales with your needs.'
+  },
+  {
+    icon: '🔒',
+    title: 'Enterprise Security',
+    description: 'Bank-level encryption and security protocols to keep your data safe.'
+  },
+  {
+    icon: '📊',
+    title: 'Advanced Analytics',
+    description: 'Gain insights with real-time analytics and comprehensive reporting.'
+  },
+  {
+    icon: '🔄',
+    title: 'Seamless Integration',
+    description: 'Connect with your favorite tools and services effortlessly.'
+  },
+  {
+    icon: '🚀',
+    title: 'Auto-Scaling',
+    description: 'Automatically scales to handle your traffic peaks without breaking a sweat.'
+  },
+  {
+    icon: '🌍',
+    title: 'Global CDN',
+    description: 'Lightning-fast content delivery across 200+ locations worldwide.'
+  }
+];
+---
+
+<section id="features" style="background: var(--bg-light);">
+  <div class="container">
+    <h2 class="animate-on-scroll">Powerful Features for Modern Teams</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+      {features.map((feature, index) => (
+        <div 
+          class="animate-on-scroll feature-card" 
+          style={`background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; animation-delay: ${index * 0.1}s;`}
+        >
+          <div style="font-size: 3rem; margin-bottom: 15px;">{feature.icon}</div>
+          <h3 style="color: var(--text-dark); margin-bottom: 10px;">{feature.title}</h3>
+          <p style="color: var(--text-light);">{feature.description}</p>
+        </div>
+      ))}
+    </div>
+    
+    <div style="text-align: center; margin-top: 60px;">
+      <img src="/features-illustration.svg" alt="Features Illustration" 
+           style="max-width: 600px; width: 100%;" 
+           class="animate-on-scroll" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+  }
+</style>
